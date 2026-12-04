@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import type { Tabs } from 'expo-router';
+import { useRouter, type Tabs } from 'expo-router';
 import type { ComponentProps } from 'react';
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -25,7 +25,8 @@ const ICONS: Record<string, { active: IconName; inactive: IconName }> = {
  * Custom tab bar: iOS's native tab bar shows at most five tabs on iPhone and
  * moves the rest into "More". Paddock needs six, so it draws its own bar.
  */
-export function TabBar({ state, descriptors, navigation }: TabBarProps) {
+export function TabBar({ state, descriptors }: TabBarProps) {
+  const router = useRouter();
   const styles = useStyles();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
@@ -40,21 +41,17 @@ export function TabBar({ state, descriptors, navigation }: TabBarProps) {
         const color = focused ? theme.colors.accent : theme.colors.textMuted;
 
         const onPress = () => {
-          const event = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
-          if (!focused && !event.defaultPrevented) {
-            navigation.navigate(route.name, route.params);
+          if (!focused) {
+            router.navigate(
+              (route.name === 'index' ? '/' : `/${route.name}`) as import('expo-router').Href
+            );
           }
-        };
-
-        const onLongPress = () => {
-          navigation.emit({ type: 'tabLongPress', target: route.key });
         };
 
         return (
           <Pressable
             key={route.key}
             onPress={onPress}
-            onLongPress={onLongPress}
             accessibilityRole="tab"
             accessibilityState={{ selected: focused }}
             accessibilityLabel={label}

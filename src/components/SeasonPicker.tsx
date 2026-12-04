@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type ComponentRef } from 'react';
 import { Pressable, ScrollView } from 'react-native';
 
 import { SEASONS } from '@/constants/config';
@@ -17,7 +17,7 @@ export interface SeasonPickerProps {
 /** Horizontal year selector, newest first; keeps the selected year in view. */
 export function SeasonPicker({ value, onChange, seasons = SEASONS }: SeasonPickerProps) {
   const styles = useStyles();
-  const scrollRef = useRef<ScrollView>(null);
+  const scrollRef = useRef<ComponentRef<typeof ScrollView>>(null);
 
   useEffect(() => {
     const index = seasons.indexOf(value);
