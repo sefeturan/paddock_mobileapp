@@ -102,7 +102,11 @@ export function HomeScreen() {
       title={t('app.name')}
       subtitle={t('common.seasonValue', { season })}
       headerRight={
-        <IconButton icon="settings-outline" accessibilityLabel={t('home.openSettings')} onPress={() => router.push('/settings')} />
+        <IconButton
+          icon="settings-outline"
+          accessibilityLabel={t('home.openSettings')}
+          onPress={() => router.push('/settings')}
+        />
       }
       refreshing={refreshing}
       onRefresh={onRefresh}
@@ -131,12 +135,7 @@ export function HomeScreen() {
 
       <View style={{ gap: 12 }}>
         <SectionHeader title={t('home.latestResult')} />
-        <QueryBoundary
-          query={latest}
-          compact
-          isEmpty={(data) => data === null}
-          emptyTitle={t('home.noRaceYet')}
-        >
+        <QueryBoundary query={latest} compact isEmpty={(data) => data === null} emptyTitle={t('home.noRaceYet')}>
           {(data) => (data ? <LatestResultCard data={data} onPress={() => openRace(data.race.id)} /> : null)}
         </QueryBoundary>
       </View>
@@ -144,7 +143,9 @@ export function HomeScreen() {
       <View style={{ gap: 12 }}>
         <SectionHeader
           title={t('home.driverStandings')}
-          caption={driverStandings.data?.round ? t('common.afterRound', { round: driverStandings.data.round }) : undefined}
+          caption={
+            driverStandings.data?.round ? t('common.afterRound', { round: driverStandings.data.round }) : undefined
+          }
           actionLabel={t('common.seeAll')}
           onAction={openStandings}
         />
@@ -190,12 +191,7 @@ export function HomeScreen() {
 
       <View style={{ gap: 12 }}>
         <SectionHeader title={t('home.recent')} />
-        <QueryBoundary
-          query={winners}
-          compact
-          isEmpty={(data) => data.length === 0}
-          emptyTitle={t('home.noRaceYet')}
-        >
+        <QueryBoundary query={winners} compact isEmpty={(data) => data.length === 0} emptyTitle={t('home.noRaceYet')}>
           {() => <RaceListCard items={recentItems} onPressRace={openRace} />}
         </QueryBoundary>
       </View>

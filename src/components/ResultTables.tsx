@@ -156,7 +156,13 @@ export function QualifyingTable({
               {result.constructor.name}
             </AppText>
           </View>
-          <AppText variant="caption" tone={result.q2 || result.q3 ? 'muted' : 'primary'} style={styles.q} align="right" tabular>
+          <AppText
+            variant="caption"
+            tone={result.q2 || result.q3 ? 'muted' : 'primary'}
+            style={styles.q}
+            align="right"
+            tabular
+          >
             {result.q1 ?? '–'}
           </AppText>
           {hasQ2 ? (

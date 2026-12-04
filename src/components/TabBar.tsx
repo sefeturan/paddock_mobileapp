@@ -42,9 +42,7 @@ export function TabBar({ state, descriptors }: TabBarProps) {
 
         const onPress = () => {
           if (!focused) {
-            router.navigate(
-              (route.name === 'index' ? '/' : `/${route.name}`) as import('expo-router').Href
-            );
+            router.navigate((route.name === 'index' ? '/' : `/${route.name}`) as import('expo-router').Href);
           }
         };
 

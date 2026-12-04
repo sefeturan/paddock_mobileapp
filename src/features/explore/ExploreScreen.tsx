@@ -18,17 +18,41 @@ interface Tool {
 }
 
 const AVAILABLE: Tool[] = [
-  { key: 'history', icon: 'time-outline', title: 'explore.history', description: 'explore.historyDesc', href: '/history' },
-  { key: 'settings', icon: 'settings-outline', title: 'explore.settings', description: 'explore.settingsDesc', href: '/settings' },
+  {
+    key: 'history',
+    icon: 'time-outline',
+    title: 'explore.history',
+    description: 'explore.historyDesc',
+    href: '/history',
+  },
+  {
+    key: 'settings',
+    icon: 'settings-outline',
+    title: 'explore.settings',
+    description: 'explore.settingsDesc',
+    href: '/settings',
+  },
 ];
 
 /** Planned in the approved roadmap; listed so the app's scope is visible, but not tappable. */
 const IN_DEVELOPMENT: Tool[] = [
   { key: 'circuits', icon: 'map-outline', title: 'explore.circuits', description: 'explore.circuitsDesc', phase: 4 },
-  { key: 'constructors', icon: 'construct-outline', title: 'explore.constructors', description: 'explore.constructorsDesc', phase: 4 },
+  {
+    key: 'constructors',
+    icon: 'construct-outline',
+    title: 'explore.constructors',
+    description: 'explore.constructorsDesc',
+    phase: 4,
+  },
   { key: 'h2h', icon: 'git-compare-outline', title: 'explore.h2h', description: 'explore.h2hDesc', phase: 5 },
   { key: 'records', icon: 'ribbon-outline', title: 'explore.records', description: 'explore.recordsDesc', phase: 5 },
-  { key: 'favorites', icon: 'star-outline', title: 'explore.favorites', description: 'explore.favoritesDesc', phase: 5 },
+  {
+    key: 'favorites',
+    icon: 'star-outline',
+    title: 'explore.favorites',
+    description: 'explore.favoritesDesc',
+    phase: 5,
+  },
 ];
 
 export function ExploreScreen() {

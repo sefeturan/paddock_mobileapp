@@ -22,8 +22,7 @@ export const queryKeys = {
   driverChampion: (season: number) => ['driverChampion', season] as const,
   seasonDrivers: (season: number) => ['seasonDrivers', season] as const,
   driver: (driverId: string) => ['driver', driverId] as const,
-  driverSeasonResults: (driverId: string, season: number) =>
-    ['driverSeasonResults', driverId, season] as const,
+  driverSeasonResults: (driverId: string, season: number) => ['driverSeasonResults', driverId, season] as const,
 };
 
 /** Past seasons never change, so they are never refetched while the app runs. */
@@ -117,7 +116,6 @@ export function useDriverChampion(season: number) {
     staleTime: staleTimeFor(season),
   });
 }
-
 
 export function useSeasonDrivers(season: number) {
   return useQuery({

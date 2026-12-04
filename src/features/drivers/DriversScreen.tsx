@@ -101,7 +101,9 @@ export function DriversScreen() {
                     key={row.driver.id}
                     divider={index > 0}
                     title={row.driver.fullName}
-                    subtitle={[row.teams.map((c) => c.name).join(' / '), row.driver.nationality].filter(Boolean).join(' · ')}
+                    subtitle={[row.teams.map((c) => c.name).join(' / '), row.driver.nationality]
+                      .filter(Boolean)
+                      .join(' · ')}
                     left={<DriverAvatar driver={row.driver} constructorId={team?.id} showNumber />}
                     right={
                       row.points !== null ? (

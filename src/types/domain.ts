@@ -4,14 +4,7 @@
  * these shapes, and Phase 3's SQLite repositories will return the same shapes.
  */
 
-export type SessionType =
-  | 'FP1'
-  | 'FP2'
-  | 'FP3'
-  | 'SPRINT_QUALIFYING'
-  | 'SPRINT'
-  | 'QUALIFYING'
-  | 'RACE';
+export type SessionType = 'FP1' | 'FP2' | 'FP3' | 'SPRINT_QUALIFYING' | 'SPRINT' | 'QUALIFYING' | 'RACE';
 
 export interface Session {
   type: SessionType;

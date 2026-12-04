@@ -95,15 +95,12 @@ export async function fetchConstructorStandings(season: number): Promise<Standin
 }
 
 /** Championship leader (or champion, once the season is over) of a season. */
-export async function fetchDriverChampion(
-  season: number,
-): Promise<{ round: number; standing: DriverStanding } | null> {
+export async function fetchDriverChampion(season: number): Promise<{ round: number; standing: DriverStanding } | null> {
   const data = await jolpicaGet(`${season}/driverstandings/1`);
   const list = firstStandingsList(data);
   const raw = list?.DriverStandings?.[0];
   return list && raw ? { round: Number(list.round), standing: mapDriverStanding(raw) } : null;
 }
-
 
 export async function fetchSeasonDrivers(season: number): Promise<Driver[]> {
   const data = await jolpicaGet(`${season}/drivers`);
@@ -118,10 +115,7 @@ export async function fetchDriver(driverId: string): Promise<Driver | null> {
 
 /** All of a driver's race results in one season. */
 export async function fetchDriverSeasonResults(driverId: string, season: number): Promise<RaceWithResults[]> {
-  const races = await jolpicaGetAllRaces(
-    `${season}/drivers/${encodeURIComponent(driverId)}/results`,
-    'Results',
-  );
+  const races = await jolpicaGetAllRaces(`${season}/drivers/${encodeURIComponent(driverId)}/results`, 'Results');
   return races.map((race) => ({
     race: mapRaceSummary(race),
     results: (race.Results ?? []).map(mapResult),

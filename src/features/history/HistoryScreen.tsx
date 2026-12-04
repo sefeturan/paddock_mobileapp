@@ -20,7 +20,12 @@ export function HistoryScreen() {
   const { t } = useT();
 
   return (
-    <Screen withTopInset scroll={false} title={t('history.title')} subtitle={t('history.subtitle', { first: FIRST_SEASON })}>
+    <Screen
+      withTopInset
+      scroll={false}
+      title={t('history.title')}
+      subtitle={t('history.subtitle', { first: FIRST_SEASON })}
+    >
       <FlatList
         data={SEASONS}
         keyExtractor={(season) => String(season)}
@@ -70,7 +75,10 @@ function SeasonRow({ season }: { season: number }) {
           <>
             <DriverAvatar driver={standing.driver} constructorId={team?.id} size={36} />
             <View style={styles.championText}>
-              <Badge label={complete ? t('history.champion') : t('history.leader')} tone={complete ? 'accent' : 'info'} />
+              <Badge
+                label={complete ? t('history.champion') : t('history.leader')}
+                tone={complete ? 'accent' : 'info'}
+              />
               <AppText variant="bodyStrong" numberOfLines={1}>
                 {standing.driver.fullName}
               </AppText>

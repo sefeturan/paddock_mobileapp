@@ -103,7 +103,10 @@ export function SettingsScreen() {
         <QueryBoundary query={diagnostics} compact>
           {(data) => (
             <>
-              <InfoRow label={t('settings.schemaVersion')} value={t('settings.schemaValue', { version: data.schemaVersion })} />
+              <InfoRow
+                label={t('settings.schemaVersion')}
+                value={t('settings.schemaValue', { version: data.schemaVersion })}
+              />
               <InfoRow
                 label={t('settings.foreignKeys')}
                 value={data.foreignKeysEnabled ? t('settings.enabled') : t('settings.disabled')}
@@ -165,7 +168,11 @@ export function SettingsScreen() {
       </Card>
 
       <View style={styles.actions}>
-        <ActionButton label={t('settings.clearCache')} onPress={() => refreshAll.mutate()} busy={refreshAll.isPending} />
+        <ActionButton
+          label={t('settings.clearCache')}
+          onPress={() => refreshAll.mutate()}
+          busy={refreshAll.isPending}
+        />
         <ActionButton label={t('settings.clearLog')} onPress={() => clearLog.mutate()} busy={clearLog.isPending} />
       </View>
 

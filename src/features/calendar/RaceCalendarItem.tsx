@@ -113,7 +113,11 @@ export function RaceCalendarItem({ weekend, status, isNext, winnerName, now, onP
                     },
                   ]}
                 />
-                <AppText variant="caption" style={styles.sessionName} tone={sessionStatus === 'completed' ? 'muted' : 'primary'}>
+                <AppText
+                  variant="caption"
+                  style={styles.sessionName}
+                  tone={sessionStatus === 'completed' ? 'muted' : 'primary'}
+                >
                   {t(`session.${session.type}`)}
                 </AppText>
                 <AppText variant="caption" tone="secondary" tabular>

@@ -170,7 +170,5 @@ export async function jolpicaGetAllRaces(path: string, listKey?: RaceListKey): P
     if (offset >= total || races.length === 0) break;
   }
 
-  return [...byRound.values()].sort(
-    (a, b) => Number(a.season) - Number(b.season) || Number(a.round) - Number(b.round),
-  );
+  return [...byRound.values()].sort((a, b) => Number(a.season) - Number(b.season) || Number(a.round) - Number(b.round));
 }

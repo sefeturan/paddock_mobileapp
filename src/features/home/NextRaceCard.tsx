@@ -83,11 +83,7 @@ export function NextRaceCard({ weekend, now, onPress }: { weekend: RaceWeekend; 
                   },
                 ]}
               />
-              <AppText
-                variant="caption"
-                tone={status === 'completed' ? 'muted' : 'primary'}
-                style={styles.sessionName}
-              >
+              <AppText variant="caption" tone={status === 'completed' ? 'muted' : 'primary'} style={styles.sessionName}>
                 {t(`session.${session.type}`)}
               </AppText>
               <AppText variant="caption" tone={status === 'completed' ? 'muted' : 'secondary'} tabular>

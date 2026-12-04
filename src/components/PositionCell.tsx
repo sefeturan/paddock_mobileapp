@@ -4,7 +4,15 @@ import { useTheme } from '@/theme';
 import { AppText } from './AppText';
 
 /** Fixed-width position number; P1–P3 use gold, silver and bronze. */
-export function PositionCell({ position, label, width = 30 }: { position: number | null; label?: string; width?: number }) {
+export function PositionCell({
+  position,
+  label,
+  width = 30,
+}: {
+  position: number | null;
+  label?: string;
+  width?: number;
+}) {
   const theme = useTheme();
   const podium: Record<number, string> = {
     1: theme.colors.gold,

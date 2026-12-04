@@ -66,15 +66,7 @@ export function Screen({
   );
 }
 
-export function ScreenHeader({
-  title,
-  subtitle,
-  right,
-}: {
-  title: string;
-  subtitle?: string;
-  right?: ReactNode;
-}) {
+export function ScreenHeader({ title, subtitle, right }: { title: string; subtitle?: string; right?: ReactNode }) {
   const styles = useStyles();
   return (
     <View style={styles.header}>

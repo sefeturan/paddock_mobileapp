@@ -62,10 +62,9 @@ export const syncLogRepository = {
       ],
     );
     // Keep only the newest rows.
-    await db.run(
-      `DELETE FROM sync_log WHERE id NOT IN (SELECT id FROM sync_log ORDER BY id DESC LIMIT ?)`,
-      [SYNC_LOG_MAX_ROWS],
-    );
+    await db.run(`DELETE FROM sync_log WHERE id NOT IN (SELECT id FROM sync_log ORDER BY id DESC LIMIT ?)`, [
+      SYNC_LOG_MAX_ROWS,
+    ]);
   },
 
   async recent(db: DbAdapter, limit = 10): Promise<SyncLogEntry[]> {

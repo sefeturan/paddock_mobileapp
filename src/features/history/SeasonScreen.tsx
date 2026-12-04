@@ -15,12 +15,7 @@ import {
   StatTile,
   TeamStripe,
 } from '@/components';
-import {
-  useConstructorStandings,
-  useDriverStandings,
-  useSchedule,
-  useSeasonWinners,
-} from '@/hooks/useF1Queries';
+import { useConstructorStandings, useDriverStandings, useSchedule, useSeasonWinners } from '@/hooks/useF1Queries';
 import { useNow } from '@/hooks/useNow';
 import { useRefresh } from '@/hooks/useRefresh';
 import { useT } from '@/i18n';
@@ -41,7 +36,12 @@ export function SeasonScreen({ season }: { season: number }) {
   const winners = useSeasonWinners(season);
   const drivers = useDriverStandings(season);
   const constructors = useConstructorStandings(season);
-  const { refreshing, onRefresh } = useRefresh(schedule.refetch, winners.refetch, drivers.refetch, constructors.refetch);
+  const { refreshing, onRefresh } = useRefresh(
+    schedule.refetch,
+    winners.refetch,
+    drivers.refetch,
+    constructors.refetch,
+  );
 
   const complete = schedule.data ? isScheduleComplete(schedule.data, now) : false;
   const champion = drivers.data?.entries[0];
