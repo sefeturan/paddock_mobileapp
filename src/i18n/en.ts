@@ -208,6 +208,9 @@ export const en = {
   'errors.http': 'The data server returned an error ({status}).',
   'errors.parse': 'The data server sent a response Paddock could not read.',
   'errors.unknown': 'Something went wrong.',
+  'errors.crashTitle': 'Something stopped working',
+  'errors.crashMessage':
+    'This screen ran into a problem. Your data is safe. Try again, and if it keeps happening, restart Paddock.',
   'errors.title': 'Couldn’t load data',
 
   'notFound.title': 'Page not found',

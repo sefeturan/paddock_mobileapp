@@ -210,6 +210,9 @@ export const tr: Record<TranslationKey, string> = {
   'errors.http': 'Veri sunucusu bir hata döndürdü ({status}).',
   'errors.parse': 'Veri sunucusundan okunamayan bir yanıt geldi.',
   'errors.unknown': 'Bir şeyler ters gitti.',
+  'errors.crashTitle': 'Bir şeyler çalışmadı',
+  'errors.crashMessage':
+    "Bu ekranda bir sorun oluştu. Verilerin güvende. Tekrar dene; sorun sürerse Paddock'u yeniden başlat.",
   'errors.title': 'Veriler yüklenemedi',
 
   'notFound.title': 'Sayfa bulunamadı',

@@ -1,16 +1,19 @@
 import { QueryClientProvider } from '@tanstack/react-query';
-import { Stack } from 'expo-router';
+import { Stack, type ErrorBoundaryProps } from 'expo-router';
 import { SQLiteProvider } from 'expo-sqlite';
 import { StatusBar } from 'expo-status-bar';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { AppErrorScreen } from '@/components/AppErrorScreen';
 import { DATABASE_NAME, initializeDatabase } from '@/database/initialize';
 import { useT } from '@/i18n';
 import { queryClient } from '@/lib/queryClient';
 import { ThemeProvider, useTheme } from '@/theme';
 
-// Shows Expo Router's error screen (with a retry button) if a screen throws.
-export { ErrorBoundary } from 'expo-router';
+/** Paddock's own crash screen, with Retry, when a route throws while rendering. */
+export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
+  return <AppErrorScreen error={error} onRetry={() => void retry()} />;
+}
 
 export default function RootLayout() {
   return (
