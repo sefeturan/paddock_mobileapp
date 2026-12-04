@@ -7,6 +7,15 @@ ios/
 android/
 *.log
 .DS_Store
-.env
-.env*.local
 coverage/
+
+# Environment files: only the example is committed
+.env*
+!.env.example
+
+# Apple / Android signing material
+*.p8
+*.p12
+*.mobileprovision
+*.jks
+*.keystore
