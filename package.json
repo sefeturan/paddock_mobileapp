@@ -43,5 +43,22 @@
   "devDependencies": {
     "@types/react": "^19.2.0",
     "typescript": "~5.9.2"
+  },
+  "jest": {
+    "preset": "jest-expo",
+    "moduleNameMapper": {
+      "^@/(.*)$": "<rootDir>/src/$1"
+    },
+    "testPathIgnorePatterns": [
+      "/node_modules/",
+      "/.expo/",
+      "/ios/",
+      "/android/"
+    ],
+    "testMatch": [
+      "**/__tests__/**/*.test.ts",
+      "**/__tests__/**/*.test.tsx",
+      "<rootDir>/tests/**/*.test.ts"
+    ]
   }
 }
