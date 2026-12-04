@@ -6,10 +6,22 @@
   "main": "expo-router/entry",
   "scripts": {
     "start": "expo start",
+    "start:go": "expo start --go",
+    "start:dev-client": "expo start --dev-client",
     "ios": "expo start --ios",
     "android": "expo start --android",
+    "config:local": "APP_VARIANT=local expo config --type public --json",
+    "prebuild:local": "APP_VARIANT=local expo prebuild --platform ios --clean",
+    "ios:sim": "APP_VARIANT=local expo run:ios",
+    "ios:device": "APP_VARIANT=local expo run:ios --device",
     "typecheck": "tsc --noEmit",
     "lint": "expo lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "verify": "npm run typecheck && npm run lint && npm run format:check && npm test && npm run check:secrets",
     "doctor": "npx expo-doctor@latest"
   },
   "dependencies": {
