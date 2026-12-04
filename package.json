@@ -1,6 +1,6 @@
 {
   "name": "paddock",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Paddock — a Formula 1 statistics and history app (React Native + Expo + TypeScript)",
   "main": "expo-router/entry",
